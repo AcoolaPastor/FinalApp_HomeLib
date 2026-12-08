@@ -8,14 +8,19 @@ static public class Menu
 {
 	static public void MainMenuPrint()
 	{
-		Console.WriteLine("Вы в главном меню. Введите команду:\n " +
+		Console.WriteLine("Вы в главном меню.\n");
+        Help();
+	}
+    static public void Help()
+    {
+        Console.WriteLine("Доступные команды:\n " +
             "add - Добавить книгу\n " +
             "del [Имя] - Удалить книгу по названию\n " +
             "show - Показать все книги\n " +
             "exit - Выйти из программы\n" +
             "find - Поиск книги (выйдет в подпрограмму)\n" +
             "exit - Выйти");
-	}
+    }
 
     public static void Run()
     {
@@ -32,7 +37,7 @@ static public class Menu
 
             switch (words[0])
             {
-                case "help": MainMenuPrint(); break;
+                case "help": Help(); break;
                 case "add": AddBook(); break;
                 case "del": RemoveBook(words[1]); break;
                 case "show": ShowBooks(); break;
@@ -68,7 +73,7 @@ static public class Menu
         //Запрос в List<Book> по ключу Name, если возвращает ошибку то присваиваем NULL 
         while(string.IsNullOrWhiteSpace(argument))
         {
-            Console.Write("Введите кооректное имя книги");
+            Console.Write("Введите корректное имя книги");
             argument = Console.ReadLine();
         }
     }

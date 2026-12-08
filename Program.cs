@@ -18,7 +18,8 @@ namespace BookLibrary
             //Console.WriteLine($"Author: {book.Author}");
             //Console.WriteLine($"Year of Publication: {book.YearOfPublication}");
 
-            Menu.MainMenu();
+            Menu.MainMenuPrint();
+            Menu.Run();
         }
     }
 }

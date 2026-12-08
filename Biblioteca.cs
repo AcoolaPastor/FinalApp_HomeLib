@@ -1,8 +1,8 @@
 ﻿using System;
 
-public class Biblioteca
+public static class Biblioteca
 {
-	List<Book> listbooks = new List<Book>()
+	public static List<Book> books = new List<Book>()
 	{
 		new Book()
 		{
@@ -11,6 +11,6 @@ public class Biblioteca
 			YearOfPublication=1785,
 			Genre = Genre.ScienceFiction
 		}
-    }
+	};
 
 }

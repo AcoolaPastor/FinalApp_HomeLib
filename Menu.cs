@@ -8,15 +8,15 @@ static public class Menu
 {
 	static public void MainMenuPrint()
 	{
-		Console.WriteLine("Вы в главном меню.\n");
+		Console.WriteLine("Вы в главном меню.");
         Help();
 	}
     static public void Help()
     {
-        Console.WriteLine("Доступные команды:\n " +
-            "add - Добавить книгу\n " +
-            "del [Имя] - Удалить книгу по названию\n " +
-            "show - Показать все книги\n " +
+        Console.WriteLine("Доступные команды:\n" +
+            "add - Добавить книгу\n" +
+            "del [Имя] - Удалить книгу по названию\n" +
+            "show - Показать все книги\n" +
             "exit - Выйти из программы\n" +
             "find - Поиск книги (выйдет в подпрограмму)\n" +
             "exit - Выйти");
@@ -56,7 +56,19 @@ static public class Menu
     }
     private static void FindBooks(string argument)
     {
-        throw new NotImplementedException();
+        List<Book> foundBooks = Biblioteca.books
+            .Where(b => b.Author.Contains(argument) 
+            || b.Genre.ToRussian().Contains(argument)).ToList();
+        
+        
+        if (foundBooks.Count == 0)
+        {
+            PrintError("Книги не найдены.");
+        }
+        else
+        {
+            PrintBooks(foundBooks);
+        }
     }
 
     private static void AddBook()
@@ -78,5 +90,17 @@ static public class Menu
         }
     }
 
+    public static void PrintBook(Book book)
+    {
+        Console.WriteLine($"Название: {book.Name}, Автор: {book.Author}, " +
+                          $"Год издания: {book.YearOfPublication}, Жанр: {book.Genre.ToRussian()}");
+    }
+    public static void PrintBooks(IEnumerable<Book> books)
+    {
+        foreach (Book book in books)
+        {
+            PrintBook(book);
+        }
+    }
 
 }

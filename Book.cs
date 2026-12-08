@@ -22,7 +22,7 @@ public static class GenreExtensions
         { Genre.Detective, "Детектив" }
     };
 
-    public static string GenreToRussian(this Genre genre) => GenreNames[genre];
+    public static string ToRussian(this Genre genre) => GenreNames[genre];
 }
 public class Book
 {

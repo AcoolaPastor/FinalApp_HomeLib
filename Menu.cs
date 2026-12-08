@@ -27,6 +27,7 @@ static public class Menu
         while (true)
         {
             Console.Write("> ");
+            // инпут == нулл ? "exit" : инпут
             string input = Console.ReadLine() ?? "exit";
             string[] words = input.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
             if (words.Length == 0) continue;

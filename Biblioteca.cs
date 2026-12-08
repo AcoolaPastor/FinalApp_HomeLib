@@ -9,8 +9,8 @@ public static class Biblioteca
 			Name = "120 дней содома",
 			Author = "Маркиз де Сад",
 			YearOfPublication=1785,
-			Genre = Genre.ScienceFiction
-		}
+			Genre = Genre.Научпоп
+        }
 	};
 
 }

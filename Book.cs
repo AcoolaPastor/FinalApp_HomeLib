@@ -5,25 +5,14 @@
 
 public enum Genre
 	{
-        Fantasy,
-        ScienceFiction,
-        Horror,
-        Biography,
-        Detective
-    }
-public static class GenreExtensions
-{
-    private static readonly Dictionary<Genre, string> GenreNames = new()
-    {
-        { Genre.Fantasy, "Фэнтези" },
-        { Genre.ScienceFiction, "Научная фантастика" },
-        { Genre.Horror, "Хоррор" },
-        { Genre.Biography, "Биография" },
-        { Genre.Detective, "Детектив" }
-    };
-
-    public static string ToRussian(this Genre genre) => GenreNames[genre];
+    Фэнтези,
+    Научпоп,
+    Хоррор,
+    Биография,
+    Детектив
 }
+
+
 public class Book
 {
 	private string name = "";

@@ -17,9 +17,9 @@ static public class Menu
             "add - Добавить книгу\n" +
             "del [Имя] - Удалить книгу по названию\n" +
             "show - Показать все книги\n" +
-            "exit - Выйти из программы\n" +
-            "find - Поиск книги (выйдет в подпрограмму)\n" +
-            "exit - Выйти");
+            "find [Автор/Жанр] - Поиск книги по автору или жанру\n" +
+            "stat - Показать статистику\n" +
+            "exit - Выйти из программы");
     }
 
     public static void Run()
@@ -27,7 +27,7 @@ static public class Menu
         while (true)
         {
             Console.Write("> ");
-            // инпут == нулл ? "exit" : инпут
+            //string input == null ? "exit" : input;
             string input = Console.ReadLine() ?? "exit";
             string[] words = input.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);
             if (words.Length == 0) continue;
@@ -49,17 +49,11 @@ static public class Menu
         }
     }
 
-    private static void PrintError(string message)
-    {
-        Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine($"Ошибка: {message}");
-        Console.ResetColor();
-    }
     private static void FindBooks(string argument)
     {
         List<Book> foundBooks = Biblioteca.books
             .Where(b => b.Author.Contains(argument) 
-            || b.Genre.ToRussian().Contains(argument)).ToList();
+            || b.Genre.ToString().Contains(argument)).ToList();
         
         
         if (foundBooks.Count == 0)
@@ -74,11 +68,55 @@ static public class Menu
 
     private static void AddBook()
     {
-        throw new NotImplementedException();
+        Console.WriteLine(">>>>Введите название книги:");
+        Console.Write(">>>>");
+        string name = Console.ReadLine() ?? "";
+
+        Console.WriteLine(">>>>Введите имя автора:");
+        Console.Write(">>>>");
+        string author = Console.ReadLine() ?? "";
+
+        Console.WriteLine(">>>>Введите год издания:");
+        Console.Write(">>>>");
+        int year=0;
+        try
+        {
+            year = int.Parse(Console.ReadLine() ?? "0");
+        }
+        catch
+        {
+            PrintError("Некорректный формат даты!");
+            return;
+        }
+        Console.WriteLine(">>>>Введите жанр из следующих:\n>>>>Фэнтези, Научпоп, Хоррор, Биография, Детектив");
+        Console.Write(">>>>");
+        string genreInput = Console.ReadLine() ?? "";
+        if (!Enum.TryParse(genreInput, ignoreCase: true, out Genre genre) || !Enum.IsDefined(genre))
+        {
+            PrintError("Неизвестный жанр!");
+            return;
+        }
+        //ВЫПИСЫВАЕТСЯ ТОЛЬКО ПЕРВАЯ ОШИБКА, для нескольких одновременно требуется предварительная валидация до создания объекта, я оставил так, так как все равно все стопанется 
+        try
+        {
+            Book book = new Book
+            {
+                Name = name,
+                Author = author,
+                YearOfPublication = year,
+                Genre = genre
+            };
+                Biblioteca.books.Add(book); 
+        }
+        catch (ArgumentException ex)
+        {
+            PrintError(ex.Message);
+        }
     }
     private static void ShowBooks()
     {
-        throw new NotImplementedException();
+        List<Book> sortedBooks = Biblioteca.books.OrderBy(b => b.YearOfPublication).ToList();
+        PrintBooks(sortedBooks);
     }
 
     private static void RemoveBook(string? argument)
@@ -91,12 +129,22 @@ static public class Menu
         }
     }
 
-    public static void PrintBook(Book book)
+
+
+
+    //ОШИБКИ ТУТ ↓↓↓↓↓↓↓↓
+    private static void PrintError(string message)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine($"Ошибка: {message}");
+        Console.ResetColor();
+    }
+    private static void PrintBook(Book book)
     {
         Console.WriteLine($"Название: {book.Name}, Автор: {book.Author}, " +
-                          $"Год издания: {book.YearOfPublication}, Жанр: {book.Genre.ToRussian()}");
+                          $"Год издания: {book.YearOfPublication}, Жанр: {book.Genre.ToString()}");
     }
-    public static void PrintBooks(IEnumerable<Book> books)
+    private static void PrintBooks(IEnumerable<Book> books)
     {
         foreach (Book book in books)
         {

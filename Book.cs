@@ -18,6 +18,7 @@ public class Book
 	private string name = "";
 	private string author = "";
 	private int yearOfPublication;
+    private Genre genre;
     //private int currentYear = DateTime.Now.Year;
 
     public string Name
@@ -51,5 +52,14 @@ public string Author
             yearOfPublication = value;
         }
     }
-    public Genre Genre { get; set; }
+    public Genre Genre 
+    { 
+        get => genre; 
+        set
+        {
+            if (!Enum.IsDefined(value))
+                throw new ArgumentException("Такого жанра не существует!");
+            genre = value;
+        }
+    }
 }

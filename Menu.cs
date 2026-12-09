@@ -43,10 +43,16 @@ static public class Menu
                 case "del": RemoveBook(words[1]); break;
                 case "show": ShowBooks(); break;
                 case "find": FindBooks(words[1]); break;
+                case "stat": ShowStat(); break;
                 case "exit": return;
                 default: PrintError($"неизвестная команда \"{command}\". Введите help."); break;
             }
         }
+    }
+
+    private static void ShowStat()
+    {
+        throw new NotImplementedException();
     }
 
     private static void FindBooks(string argument)
@@ -68,34 +74,36 @@ static public class Menu
 
     private static void AddBook()
     {
-        Console.WriteLine(">>>>Введите название книги:");
-        Console.Write(">>>>");
+        Console.WriteLine(">>Введите название книги:");
+        Console.Write(">> ");
         string name = Console.ReadLine() ?? "";
 
-        Console.WriteLine(">>>>Введите имя автора:");
-        Console.Write(">>>>");
+        Console.WriteLine(">>Введите имя автора:");
+        Console.Write(">> ");
         string author = Console.ReadLine() ?? "";
 
-        Console.WriteLine(">>>>Введите год издания:");
-        Console.Write(">>>>");
-        int year=0;
+        Console.WriteLine(">>Введите год издания:");
+        Console.Write(">> ");
+        int year;
         try
         {
-            year = int.Parse(Console.ReadLine() ?? "0");
+            year = Convert.ToInt32(Console.ReadLine());
         }
         catch
         {
             PrintError("Некорректный формат даты!");
             return;
         }
-        Console.WriteLine(">>>>Введите жанр из следующих:\n>>>>Фэнтези, Научпоп, Хоррор, Биография, Детектив");
-        Console.Write(">>>>");
+        Console.WriteLine(">>Введите жанр из следующих:\n>>>>Фэнтези, Научпоп, Хоррор, Биография, Детектив");
+        Console.Write(">> ");
         string genreInput = Console.ReadLine() ?? "";
-        if (!Enum.TryParse(genreInput, ignoreCase: true, out Genre genre) || !Enum.IsDefined(genre))
+        if (!Enum.TryParse<Genre>(genreInput, true, out Genre genreInputClear))
         {
-            PrintError("Неизвестный жанр!");
+            //throw new ArgumentException("Такого жанра не существует!");
+            PrintError("Такого жанра не существует!");
             return;
         }
+
         //ВЫПИСЫВАЕТСЯ ТОЛЬКО ПЕРВАЯ ОШИБКА, для нескольких одновременно требуется предварительная валидация до создания объекта, я оставил так, так как все равно все стопанется 
         try
         {
@@ -104,7 +112,7 @@ static public class Menu
                 Name = name,
                 Author = author,
                 YearOfPublication = year,
-                Genre = genre
+                Genre = genreInputClear
             };
                 Biblioteca.books.Add(book); 
         }

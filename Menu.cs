@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using static System.Net.Mime.MediaTypeNames;
 
 //Программа выводит меню и выполняет команды, пока пользователь не выберет выход: добавить книгу, удалить книгу по названию, показать все книги
@@ -35,17 +37,23 @@ static public class Menu
             string command = words[0].ToLower();
             string? argument = words.Length > 1 ? words[1].Trim() : null;
 
-
-            switch (words[0])
+            try
             {
-                case "help": Help(); break;
-                case "add": AddBook(); break;
-                case "del": RemoveBook(words[1]); break;
-                case "show": ShowBooks(); break;
-                case "find": FindBooks(words[1]); break;
-                case "stat": ShowStat(); break;
-                case "exit": return;
-                default: PrintError($"неизвестная команда \"{command}\". Введите help."); break;
+                switch (words[0])
+                {
+                    case "help": Help(); break;
+                    case "add": AddBook(); break;
+                    case "del": RemoveBook(words[1]); break;
+                    case "show": ShowBooks(); break;
+                    case "find": FindBooks(words[1]); break;
+                    case "stat": ShowStat(); break;
+                    case "exit": return;
+                    default: PrintError($"неизвестная команда \"{command}\". Введите help."); break;
+                }
+            }
+            catch
+            {
+                PrintError("введите аргумент после команды!");            
             }
         }
     }
@@ -61,15 +69,11 @@ static public class Menu
             .Where(b => b.Author.Contains(argument) 
             || b.Genre.ToString().Contains(argument)).ToList();
         
-        
         if (foundBooks.Count == 0)
-        {
-            PrintError("Книги не найдены.");
-        }
+            PrintError("книги не найдены.");
         else
-        {
             PrintBooks(foundBooks);
-        }
+        
     }
 
     private static void AddBook()
@@ -91,7 +95,7 @@ static public class Menu
         }
         catch
         {
-            PrintError("Некорректный формат даты!");
+            PrintError("некорректный формат даты!");
             return;
         }
         Console.WriteLine(">>Введите жанр из следующих:\n>>>>Фэнтези, Научпоп, Хоррор, Биография, Детектив");
@@ -100,7 +104,7 @@ static public class Menu
         if (!Enum.TryParse<Genre>(genreInput, true, out Genre genreInputClear))
         {
             //throw new ArgumentException("Такого жанра не существует!");
-            PrintError("Такого жанра не существует!");
+            PrintError("такого жанра не существует!");
             return;
         }
 
@@ -129,12 +133,13 @@ static public class Menu
 
     private static void RemoveBook(string? argument)
     {
-        //Запрос в List<Book> по ключу Name, если возвращает ошибку то присваиваем NULL 
-        while(string.IsNullOrWhiteSpace(argument))
-        {
-            Console.Write("Введите корректное имя книги");
-            argument = Console.ReadLine();
-        }
+        int removedCount = Biblioteca.books.RemoveAll(x => x.Name.Contains(argument));
+
+        if (removedCount == 0)
+            PrintError("книги не найдены.");
+        else
+            Console.WriteLine($"Книга \"{argument}\" успешно удалена!");
+
     }
 
 
@@ -159,5 +164,4 @@ static public class Menu
             PrintBook(book);
         }
     }
-
 }

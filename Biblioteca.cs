@@ -10,7 +10,15 @@ public static class Biblioteca
 			Author = "Маркиз де Сад",
 			YearOfPublication=1785,
 			Genre = Genre.Научпоп
+        },
+
+        new Book()
+        {
+            Name = "Труды Платона",
+            Author = "Платон",
+            YearOfPublication=56,
+            Genre = Genre.Биография
         }
-	};
+    };
 
 }

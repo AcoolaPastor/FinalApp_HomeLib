@@ -37,6 +37,8 @@ static public class Menu
             string command = words[0].ToLower();
             string? argument = words.Length > 1 ? words[1].Trim() : null;
 
+
+
             try
             {
                 switch (words[0])
@@ -53,7 +55,7 @@ static public class Menu
             }
             catch
             {
-                PrintError("введите аргумент после команды!");            
+                PrintError("введите аргумент после команды.");            
             }
         }
     }

@@ -6,10 +6,12 @@ namespace BookLibrary
     {
         static void Main(string[] args)
         {
-            //достать из JSON
+            Biblioteca.LoadBooks("../../../Library.json");
+            
             Menu.MainMenuPrint();
             Menu.Run();
-            //упаковать в JSON
+
+            Biblioteca.SaveBooks("../../../Library.json");
         }
     }
 }

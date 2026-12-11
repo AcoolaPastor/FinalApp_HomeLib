@@ -132,6 +132,10 @@ namespace BookLibrary
                     Genre = genreInputClear
                 };
                 Biblioteca.books.Add(book);
+
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine($"Книга \"{name}\" успешно добавлена!");
+                Console.ResetColor();
             }
             catch (ArgumentException ex)
             {
@@ -153,8 +157,12 @@ namespace BookLibrary
             if (removedCount == 0)
                 PrintError("книги не найдены.");
             else
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine($"Книга \"{argument}\" успешно удалена!");
+                Console.ResetColor();
 
+            }
         }
 
 

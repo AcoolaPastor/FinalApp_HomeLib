@@ -1,30 +1,56 @@
 ﻿using System;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Unicode;
 
 
 namespace BookLibrary
 {
     public static class Biblioteca
     {
-        public static List<Book> books = new List<Book>()
-    {
-        new Book()
+        //private static string path = "Library.json";
+        public static List<Book> books = new();
+        static JsonSerializerOptions options = new JsonSerializerOptions()
         {
-            Name = "120 дней содома",
-            Author = "Маркиз де Сад",
-            YearOfPublication=1785,
-            Genre = Genre.Научпоп
-        },
+            WriteIndented = true,
+            Encoder = JavaScriptEncoder.Create(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic),
+            Converters = { new JsonStringEnumConverter() }
 
-        new Book()
+        };
+
+        public static void LoadBooks(string path)
         {
-            Name = "Труды Платона",
-            Author = "Платон",
-            YearOfPublication=56,
-            Genre = Genre.Биография
+            if (!File.Exists(path))
+            {
+                books = new List<Book>();
+                return;
+            }
+
+            try
+            {
+                //using (StreamReader sr = new StreamReader(path))
+                //{
+                //    string json = sr.ReadToEnd();
+                //}
+                string json = File.ReadAllText(path);
+                books = JsonSerializer.Deserialize<List<Book>>(json, options) ?? new List<Book>();
+            }
+            catch (Exception ex)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine(ex.Message);
+                Console.ResetColor();
+                books = new List<Book>();
+                return;
+            }
         }
-    };
 
 
+        public static void SaveBooks(string path)
+        {
+            //using (StreamWriter sw= new StreamWriter(path))
+            File.WriteAllText(path, JsonSerializer.Serialize(books, options));
+        }
     }
 }

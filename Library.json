@@ -1,0 +1,134 @@
+[
+  {
+    "Name": "Властелин колец",
+    "Author": "Дж. Р. Р. Толкин",
+    "YearOfPublication": 1954,
+    "Genre": "Фэнтези"
+  },
+  {
+    "Name": "Дюна",
+    "Author": "Фрэнк Герберт",
+    "YearOfPublication": 1965,
+    "Genre": "Научпоп"
+  },
+  {
+    "Name": "Сияние",
+    "Author": "Стивен Кинг",
+    "YearOfPublication": 1977,
+    "Genre": "Хоррор"
+  },
+  {
+    "Name": "Стив Джобс",
+    "Author": "Уолтер Айзексон",
+    "YearOfPublication": 2011,
+    "Genre": "Биография"
+  },
+  {
+    "Name": "Убийство в «Восточном экспрессе»",
+    "Author": "Агата Кристи",
+    "YearOfPublication": 1934,
+    "Genre": "Детектив"
+  },
+  {
+    "Name": "Солярис",
+    "Author": "Станислав Лем",
+    "YearOfPublication": 1961,
+    "Genre": "Научпоп"
+  },
+  {
+    "Name": "Хоббит, или Туда и обратно",
+    "Author": "Дж. Р. Р. Толкин",
+    "YearOfPublication": 1937,
+    "Genre": "Фэнтези"
+  },
+  {
+    "Name": "Игра престолов",
+    "Author": "Джордж Р. Р. Мартин",
+    "YearOfPublication": 1996,
+    "Genre": "Фэнтези"
+  },
+  {
+    "Name": "Ведьмак: Последнее желание",
+    "Author": "Анджей Сапковский",
+    "YearOfPublication": 1993,
+    "Genre": "Фэнтези"
+  },
+  {
+    "Name": "Основание",
+    "Author": "Айзек Азимов",
+    "YearOfPublication": 1951,
+    "Genre": "Научпоп"
+  },
+  {
+    "Name": "Нейромант",
+    "Author": "Уильям Гибсон",
+    "YearOfPublication": 1984,
+    "Genre": "Научпоп"
+  },
+  {
+    "Name": "Пикник на обочине",
+    "Author": "Аркадий и Борис Стругацкие",
+    "YearOfPublication": 1972,
+    "Genre": "Научпоп"
+  },
+  {
+    "Name": "Оно",
+    "Author": "Стивен Кинг",
+    "YearOfPublication": 1986,
+    "Genre": "Хоррор"
+  },
+  {
+    "Name": "Дракула",
+    "Author": "Брэм Стокер",
+    "YearOfPublication": 1897,
+    "Genre": "Хоррор"
+  },
+  {
+    "Name": "Зов Ктулху",
+    "Author": "Говард Филлипс Лавкрафт",
+    "YearOfPublication": 1928,
+    "Genre": "Хоррор"
+  },
+  {
+    "Name": "Эйнштейн. Его жизнь и его Вселенная",
+    "Author": "Уолтер Айзексон",
+    "YearOfPublication": 2007,
+    "Genre": "Биография"
+  },
+  {
+    "Name": "Илон Маск",
+    "Author": "Эшли Вэнс",
+    "YearOfPublication": 2015,
+    "Genre": "Биография"
+  },
+  {
+    "Name": "Рассказ о моей жизни",
+    "Author": "Хелен Келлер",
+    "YearOfPublication": 1903,
+    "Genre": "Биография"
+  },
+  {
+    "Name": "Собака Баскервилей",
+    "Author": "Артур Конан Дойл",
+    "YearOfPublication": 1902,
+    "Genre": "Детектив"
+  },
+  {
+    "Name": "Девушка с татуировкой дракона",
+    "Author": "Стиг Ларссон",
+    "YearOfPublication": 2005,
+    "Genre": "Детектив"
+  },
+  {
+    "Name": "Имя розы",
+    "Author": "Умберто Эко",
+    "YearOfPublication": 1980,
+    "Genre": "Детектив"
+  },
+  {
+    "Name": "Десять негритят",
+    "Author": "Агата Кристи",
+    "YearOfPublication": 1939,
+    "Genre": "Детектив"
+  }
+]

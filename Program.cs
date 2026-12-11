@@ -6,11 +6,10 @@ namespace BookLibrary
     {
         static void Main(string[] args)
         {
-            Book book = new Book();
-
+            //достать из JSON
             Menu.MainMenuPrint();
             Menu.Run();
-
+            //упаковать в JSON
         }
     }
 }
